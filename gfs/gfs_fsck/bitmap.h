@@ -1,8 +1,7 @@
 /******************************************************************************
 *******************************************************************************
 **
-**  Copyright (C) Sistina Software, Inc.  1997-2003  All rights reserved.
-**  Copyright (C) 2004 Red Hat, Inc.  All rights reserved.
+**  Copyright (C) 2005 Red Hat, Inc.  All rights reserved.
 **
 **  This copyrighted material is made available to anyone wishing to use,
 **  modify, copy, or redistribute it subject to the terms and conditions
@@ -11,14 +10,24 @@
 *******************************************************************************
 ******************************************************************************/
 
-#ifndef __BITMAP_H__
-#define __BITMAP_H__
 
-#include "fs_incore.h"
+#ifndef _BITMAP_H
+#define _BITMAP_H
 
-int allocate_bitmaps(fs_sbd_t *sdp);
-int free_bitmaps(fs_sbd_t *sdp);
-int get_bitmap(fs_sbd_t *sdp, uint64 blkno, fs_rgrpd_t *rgd);
-int set_bitmap(fs_sbd_t *sdp, uint64 blkno, int state);
+struct bmap {
+	uint64_t size;
+	uint64_t mapsize;
+	int chunksize;
+	int chunks_per_byte;
+	char *map;
+};
 
-#endif /* __BITMAP_H__ */
+int bitmap_create(struct bmap *bmap, uint64_t size, uint8_t bitsize);
+int bitmap_set(struct bmap *bmap, uint64_t offset, uint8_t val);
+int bitmap_get(struct bmap *bmap, uint64_t bit, uint8_t *val);
+int bitmap_clear(struct bmap *bmap, uint64_t offset);
+void bitmap_destroy(struct bmap *bmap);
+uint64_t bitmap_size(struct bmap *bmap);
+
+
+#endif /* _BITMAP_H */
