@@ -185,6 +185,11 @@ meta_data()
 EOT
 }
 
+verify_name()
+{
+	[ -n "$OCF_RESKEY_name" ] || exit 1
+}
+
 
 verify_mountpoint()
 {
@@ -193,9 +198,15 @@ verify_mountpoint()
 		return 1
 	fi
 
+	if ! [ -e "$OCF_RESKEY_mountpoint" ]; then
+		echo "Mount point $OCF_RESKEY_mountpoint will be created "\
+		     "at mount time."
+		return 0
+	fi
+
 	[ -d "$OCF_RESKEY_mountpoint" ] && return 0
 
-	echo $OCF_RESKEY_mountpointis not a directory
+	echo $OCF_RESKEY_mountpoint is not a directory
 	
 	return 1
 }
@@ -236,7 +247,7 @@ verify_fstype()
 
 verify_options()
 {
-	decalre -i ret=0
+	declare -i ret=0
 
 	#
 	# From mount(1)
@@ -257,91 +268,90 @@ verify_options()
 		case $OCF_RESKEY_fstype in
 		ext2|ext3)
 			case $o in
-				bsddf|minixdf|check|check=*|nocheck|debug)
-					continue
-					;;
-				errors=*|grpid|bsdgroups|nogrpid|sysvgroups)
-					continue
-					;;
-				resgid=*|resuid=*|sb=*|grpquota|noquota)
-					continue
-					;;
-				quota|usrquota|nouid32)
-					continue
-					;;
+			bsddf|minixdf|check|check=*|nocheck|debug)
+				continue
+				;;
+			errors=*|grpid|bsdgroups|nogrpid|sysvgroups)
+				continue
+				;;
+			resgid=*|resuid=*|sb=*|grpquota|noquota)
+				continue
+				;;
+			quota|usrquota|nouid32)
+				continue
+				;;
 			esac
 
 			if [ "$OCF_RESKEY_fstype" = "ext3" ]; then
 				case $0 in
-					noload|data=*)
-						continue
-						;;
+				noload|data=*)
+					continue
+					;;
 				esac
 			fi
 			;;
 		vfat)
 			case $o in
-				blocksize=512|blocksize=1024|blocksize=2048)
-					continue
-					;;
-				uid=*|gid=*|umask=*|dmask=*|fmask=*)
-					continue
-					;;
-				check=r*|check=n*|check=s*|codepage=*)
-					continue
-					;;
-				conv=b*|conv=t*|conv=a*|cvf_format=*)
-					continue
-					;;
-				cvf_option=*|debug|fat=12|fat=16|fat=32)
-					continue
-					;;
-				iocharset=*|quiet)
-					continue
-					;;
+			blocksize=512|blocksize=1024|blocksize=2048)
+				continue
+				;;
+			uid=*|gid=*|umask=*|dmask=*|fmask=*)
+				continue
+				;;
+			check=r*|check=n*|check=s*|codepage=*)
+				continue
+				;;
+			conv=b*|conv=t*|conv=a*|cvf_format=*)
+				continue
+				;;
+			cvf_option=*|debug|fat=12|fat=16|fat=32)
+				continue
+				;;
+			iocharset=*|quiet)
+				continue
+				;;
 			esac
-
 			;;
 
 		jfs)
 			case $o in
-				conv|hash=rupasov|hash=tea|hash=r5|hash=detect)
-					continue
-					;;
-				hashed_relocation|no_unhashed_relocation)
-					continue
-					;;
-				noborder|nolog|notail|resize=*)
-					continue
-					;;
+			conv|hash=rupasov|hash=tea|hash=r5|hash=detect)
+				continue
+				;;
+			hashed_relocation|no_unhashed_relocation)
+				continue
+				;;
+			noborder|nolog|notail|resize=*)
+				continue
+				;;
 			esac
 			;;
 
 		xfs)
 			case $o in
-				biosize=*|dmapi|xdsm|logbufs=*|logbsize=*)
-					continue
-					;;
-				logdev=*|rtdev=*|noalign|noatime)
-					continue
-					;;
-				norecovery|osyncisdsync|quota|userquota)
-					continue
-					;;
-				uqnoenforce|grpquota|gqnoenforce)
-					continue
-					;;
-				sunit=*|swidth=*)
-					continue
-					;;
+			biosize=*|dmapi|xdsm|logbufs=*|logbsize=*)
+				continue
+				;;
+			logdev=*|rtdev=*|noalign|noatime)
+				continue
+				;;
+			norecovery|osyncisdsync|quota|userquota)
+				continue
+				;;
+			uqnoenforce|grpquota|gqnoenforce)
+				continue
+				;;
+			sunit=*|swidth=*)
+				continue
+				;;
 			esac
 			;;
 
 		tmpfs)
 			case $o in
-				size=*|nr_blocks=*|mode=*)
-					continue
-					;;
+			size=*|nr_blocks=*|mode=*)
+				continue
+				;;
 			esac
 			;;
 		esac
@@ -351,6 +361,16 @@ verify_options()
 	done
 
 	return $ret
+}
+
+
+verify_all()
+{
+	verify_name || return 1
+	verify_fstype || return 1
+	verify_device || return 1
+	verify_mountpoint || return 1
+	verify_options || return 1
 }
 
 
@@ -873,7 +893,8 @@ meta-data)
 	exit 0
 	;;
 verify-all)
-	exit 2
+	verify_all
+	exit $?
 	;;
 esac
 
