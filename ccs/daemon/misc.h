@@ -12,8 +12,6 @@
 #ifndef __MISC_H__
 #define __MISC_H__
 
-#define UPDATE_BASE_PORT 50008
-
 typedef struct open_doc {
   int od_refs;
   xmlDocPtr od_doc;
