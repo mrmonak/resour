@@ -33,8 +33,10 @@ install:
 	cd daemon && ${MAKE} install 
 	cd lib && ${MAKE} install
 	cd ccs_test && ${MAKE} install
+	cd man && ${MAKE} install
 
 uninstall:
 	cd daemon && ${MAKE} uninstall 
 	cd lib && ${MAKE} uninstall
 	cd ccs_test && ${MAKE} uninstall
+	cd man && ${MAKE} uninstall
