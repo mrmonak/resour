@@ -17,7 +17,7 @@ include ${top_srcdir}/make/defines.mk
 
 CFLAGS+= -g -I${incdir} -I${top_srcdir}/config
 
-CFLAGS+= -I../../dlm-kernel/src2/
+CFLAGS+= -I../../dlm-kernel/src2/ -I../../cman/lib/
 
 
 TARGET=dlm_controld
@@ -27,7 +27,11 @@ all: ${TARGET}
 copytobin: all
 	cp ${TARGET} ${top_srcdir}/bin
 
-dlm_controld: main.o member_cman.o ioctl.o action.o libcman.a
+dlm_controld:	main.o \
+		member_cman.o \
+		ioctl.o \
+		action.o \
+		../../cman/lib/libcman.a
 	$(CC) $(LDFLAGS) -o $@ $^
 
 main.o: main.c
