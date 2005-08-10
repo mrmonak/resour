@@ -10,8 +10,6 @@
 *******************************************************************************
 ******************************************************************************/
 
-extern void add_timer(struct cman_timer *timer, time_t sec, int usec);
-extern void del_timer(struct cman_timer *timer);
 extern int send_status_return(struct connection *con, uint32_t cmd, int status);
 extern int send_data_reply(struct connection *con, int nodeid, int port, char *data, int len);
 extern void set_cman_timeout(int secs);
