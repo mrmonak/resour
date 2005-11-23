@@ -1,6 +1,21 @@
+################################################################################################################################################################
+##
+##  Copyright (C) 2005 Red Hat, Inc.  All rights reserved.
+##
+##  This copyrighted material is made available to anyone wishing to use,
+##  modify, copy, or redistribute it subject to the terms and conditions
+##  of the GNU General Public License v.2.
+##
+##############################################################################################################################################################
 
-CXX = g++ 
-CXXFLAGS = -c -O2 -Wall -Wno-unused -I../include/ `xml2-config --cflags`
+top_srcdir=../..
+UNINSTALL = ${top_srcdir}/scripts/uninstall.pl
+
+include ${top_srcdir}/make/defines.mk
+INCLUDE += -I $(top_srcdir)/src/include `xml2-config --cflags`
+
+
+TARGET = libClusterMonitor.a
 
 OBJECTS = ClusterMonitor.o \
 	Cluster.o Node.o Service.o \
@@ -8,18 +23,21 @@ OBJECTS = ClusterMonitor.o \
 	Thread.o \
 	XML.o
 
-TARGET = libClusterMonitor.a
 
+all: ${TARGET}
 
-$(TARGET): $(OBJECTS) 
-	ar rc $(TARGET) $(OBJECTS)
-	ranlib $(TARGET)
+install: 
 
-#*.o: *.h
+uninstall: 
 
-all: $(TARGET) 
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+
+check: 
 
 rebuild: clean all
 
-clean: 
-	rm -f $(OBJECTS) $(TARGET)
+
+$(TARGET): $(OBJECTS) 
+	$(AR) rc $(TARGET) $(OBJECTS)
+	$(RANLIB) $(TARGET)
