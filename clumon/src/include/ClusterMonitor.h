@@ -1,54 +1,59 @@
+/*
+  Copyright Red Hat, Inc. 2005
+
+  This program is free software; you can redistribute it and/or modify it
+  under the terms of the GNU General Public License as published by the
+  Free Software Foundation; either version 2, or (at your option) any
+  later version.
+
+  This program is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+  General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program; see the file COPYING.  If not, write to the
+  Free Software Foundation, Inc.,  675 Mass Ave, Cambridge,
+  MA 02139, USA.
+*/
+/*
+ * Author: Stanko Kupcevic <kupcevic@redhat.com>
+ */
+
+
 #ifndef ClusterMonitor_h
 #define ClusterMonitor_h
 
-#include <pthread.h>
-
-#include <string>
-#include <vector>
-
 #include "Cluster.h"
 #include "counting_auto_ptr.h"
+#include "clumond_globals.h"
+
+#include <string>
 
 
 namespace ClusterMonitoring
 {
 
+
 class ClusterMonitor
 {
  public:
-  ClusterMonitor(std::string socket_path);
+  ClusterMonitor(const std::string& socket_path=MONITORING_CLIENT_SOCKET);
   virtual ~ClusterMonitor();
   
-  counting_auto_ptr<Cluster> getCluster();
-  
-  void print();
+  counting_auto_ptr<Cluster> get_cluster();
   
  private:
+  std::string _sock_path;
+  unsigned int time();
   
-  counting_auto_ptr<Cluster> buildCluster(std::vector<std::string>& commands);
+  ClusterMonitor(const ClusterMonitor&);
+  ClusterMonitor& operator= (const ClusterMonitor&);
   
-  std::string socket_path;
-  int sock;
-  
-  void openSocket(int num);
-  void closeSocket();
-  bool checkSocket();
-  bool send(std::string msg);
-  std::string receive(unsigned int wait);
-  
-  pthread_mutex_t mutex;
-  
-};
+};  // class ClusterMonitor
 
 
-// helper function
-inline counting_auto_ptr<Cluster>
-  getCluster(std::string socket_path)
-  {
-    ClusterMonitor mon(socket_path);
-    return mon.getCluster();
-  }
+};  // namespace ClusterMonitoring
 
-};
 
 #endif
