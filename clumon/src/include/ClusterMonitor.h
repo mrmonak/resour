@@ -45,7 +45,6 @@ class ClusterMonitor
   
  private:
   std::string _sock_path;
-  unsigned int time();
   
   ClusterMonitor(const ClusterMonitor&);
   ClusterMonitor& operator= (const ClusterMonitor&);
