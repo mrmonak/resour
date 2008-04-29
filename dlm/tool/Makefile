@@ -26,9 +26,10 @@ OBJS=	main.o
 
 CFLAGS += -I${dlmincdir}
 CFLAGS += -I$(SRCDIR)/group/dlm_controld/
-CFLAGS += -I${incdir}
+CFLAGS += -I${incdir} -I../libdlmcontrol
+CFLAGS += -I${KERNEL_SRC}/include/
 
-LDFLAGS += -L${dlmlibdir} -ldlm
+LDFLAGS += -L${dlmlibdir} -L../libdlmcontrol -ldlm -ldlmcontrol
 
 
 ${TARGET}: ${OBJS}
