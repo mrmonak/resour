@@ -23,10 +23,11 @@ include $(OBJDIR)/make/install.mk
 include $(OBJDIR)/make/uninstall.mk
 
 CFLAGS += -fPIC
-CFLAGS += -I${ccsincdir} -I${cmanincdir}/../daemon
+CFLAGS += -I$(S)/../libccscompat
+CFLAGS += -I${cmanincdir}/../daemon
 CFLAGS += -I${incdir}
 
-LDFLAGS += -L${ccslibdir} -lccs
+LDFLAGS += -L../libccscompat -lccscompat
 
 OBJS=	config.o
 
@@ -34,7 +35,7 @@ ${TARGET}: ${OBJS}
 	$(CC) -shared -Wl,-soname,$@ -o $@ $^ $(LDFLAGS)
 
 depends:
-	$(MAKE) -C ../lib all
+	$(MAKE) -C ../libccscompat all
 
 clean: generalclean 
 
