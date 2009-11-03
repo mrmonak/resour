@@ -21,11 +21,6 @@ MAINTAINERCLEANFILES    = Makefile.in aclocal.m4 configure DRF/config-h.in \
 
 SUBDIRS	= heartbeat tools ldirectord
 
-tgz:
-	rm -f $(TARFILE)
-	hg archive -t tgz $(TARFILE)
-	echo Rebuilt $(TARFILE) on `date`
-
 dist-clean-local:
 	rm -f autoconf automake autoheader $(TARFILE)
 
