@@ -19,7 +19,10 @@
 MAINTAINERCLEANFILES    = Makefile.in aclocal.m4 configure DRF/config-h.in \
                         DRF/stamp-h.in libtool.m4 ltdl.m4 libltdl.tar
 
-SUBDIRS	= heartbeat tools ldirectord doc
+SUBDIRS	= include heartbeat tools ldirectord doc
+
+install-exec-local:
+	$(INSTALL) -d -m 1755 $(DESTDIR)$(HA_RSCTMPDIR)
 
 dist-clean-local:
 	rm -f autoconf automake autoheader $(TARFILE)
